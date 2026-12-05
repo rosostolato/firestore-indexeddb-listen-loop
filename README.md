@@ -23,7 +23,8 @@ from a page with 6 listeners, forever, from a single server-side document change
 
 - Node.js 20+ (tested with 24.23.0)
 - Java 11+ for the Firestore emulator (tested with OpenJDK 21)
-- Chromium is downloaded by Playwright on `npm install`
+- Chromium for Playwright (downloaded by the `postinstall` script; if your npm skips install scripts, run
+  `npx playwright install chromium`)
 - No Firebase project or credentials: the emulator runs with the `demo-repro` project id
 
 ## Run it (automated)
@@ -86,6 +87,8 @@ Summary (measured over 10s after one server-side write):
 ```
 
 Every Listen stream restart is preceded by exactly one `Retrying IndexedDB access` (the recovery probe succeeding).
+The rate depends on the machine and on emulator latency (a second run from a fresh clone gave 81.6 streams/s and
+490 `addTarget`/s); the control run is always 0.
 
 Note on resume tokens: against the emulator the resume token changes on every cycle, because the emulator mints a
 new token per read time and `raiseWatchSnapshot()` updates the in-memory `listenTargets` token before
