@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Firestore IndexedDB failure -> Listen loop repro</title>
+    <style>
+      body { font: 14px/1.4 system-ui, sans-serif; margin: 2rem; }
+      table { border-collapse: collapse; }
+      td { padding: 2px 12px 2px 0; }
+      td.n { font: 600 20px ui-monospace, monospace; text-align: right; }
+      #token { font-family: ui-monospace, monospace; }
+    </style>
+  </head>
+  <body>
+    <h1>Firestore IndexedDB failure &rarr; Listen loop</h1>
+    <p>
+      persistentLocalCache + persistentSingleTabManager, connected to the
+      Firestore emulator.
+    </p>
+    <p>
+      <label><input type="checkbox" id="failWrites" /> 1. Make IndexedDB writes fail (QuotaExceededError; reads keep working)</label>
+      <br />
+      <button id="serverWrite">2. Change a document on the server</button>
+    </p>
+    <table>
+      <tr><td>Listen streams opened (last second)</td><td class="n" id="streamsPerSec">0</td></tr>
+      <tr><td>addTarget requests sent (last second)</td><td class="n" id="addTargetsPerSec">0</td></tr>
+      <tr><td>"Retrying IndexedDB access" (last second)</td><td class="n" id="retriesPerSec">0</td></tr>
+      <tr><td>Listen streams opened (total)</td><td class="n" id="streams">0</td></tr>
+      <tr><td>addTarget requests sent (total)</td><td class="n" id="addTargets">0</td></tr>
+      <tr><td>"Failed to raise snapshot: IndexedDbTransactionError" (total)</td><td class="n" id="raiseFailures">0</td></tr>
+      <tr><td>Distinct resume tokens sent for the items query target</td><td class="n" id="tokens">0</td></tr>
+    </table>
+    <p>Last resume token sent for the items query target: <span id="token">-</span></p>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

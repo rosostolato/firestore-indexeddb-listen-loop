@@ -1,0 +1,22 @@
+{
+  "name": "firestore-indexeddb-listen-loop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal reproduction: Firestore web SDK re-opens the Listen stream in a tight loop when persisting a watch snapshot to IndexedDB fails",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "postinstall": "playwright install chromium",
+    "emulator": "firebase emulators:start --only firestore --project demo-repro",
+    "dev": "vite --port 5173 --strictPort",
+    "repro": "firebase emulators:exec --only firestore --project demo-repro \"node repro.mjs\""
+  },
+  "dependencies": {
+    "firebase": "13.4.0"
+  },
+  "devDependencies": {
+    "firebase-tools": "^15.38.1",
+    "playwright": "^1.65.2",
+    "vite": "^8.4.1"
+  }
+}
